@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "provider": {
+    "name": "Halcyon Quant Prop Room",
+    "category": "quantitative-finance-risk-signals",
+    "description": "CRPS-calibrated probabilistic volatility & tail-risk cones (SN50), 20-level Hyperliquid L2 slippage guards, funding/yield risk firewalls, Polymarket/Kalshi mispricing, and live 48GB GPU Adversarial Pre-Trade Vetoes backed by append-only Ed25519 Proof-of-Alpha.",
+    "production_base_url": "https://x402.halcyonalpha.com",
+    "apex_url": "https://halcyonalpha.com",
+    "discovery": {
+      "x402_well_known": "https://x402.halcyonalpha.com/.well-known/x402",
+      "x402_manifest": "https://x402.halcyonalpha.com/.well-known/x402.json",
+      "mcp_registry_name": "com.halcyonalpha/x402-signals",
+      "llms_txt": "https://x402.halcyonalpha.com/llms.txt",
+      "openapi": "https://x402.halcyonalpha.com/openapi.json",
+      "mcp": "https://x402.halcyonalpha.com/mcp",
+      "free_proof_of_alpha": "https://x402.halcyonalpha.com/v1/free/proof"
+    }
+  },
+  "network_status": {
+    "current_mode": "BASE_MAINNET_USDC",
+    "current_caip2": "eip155:8453",
+    "current_asset_usdc": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "pay_to": "0x2B54D074A8E31861153Dcdd99433C04c68E0fdA3",
+    "facilitator": "https://facilitator.payai.network"
+  },
+  "target_directories": [
+    {
+      "name": "Coinbase x402 Bazaar",
+      "url": "https://x402.org",
+      "submission_type": "x402 v2 manifest (https://x402.halcyonalpha.com/.well-known/x402.json)"
+    },
+    {
+      "name": "x402-bazaar / agentic.market",
+      "url": "https://agentic.market",
+      "submission_type": "MCP + x402 HTTP service catalog (https://x402.halcyonalpha.com/mcp)"
+    },
+    {
+      "name": "MCP Market / Smithery / Glama",
+      "url": "https://mcpmarket.com",
+      "submission_type": "Streamable HTTP MCP server (https://x402.halcyonalpha.com/mcp)"
+    }
+  ]
+}
