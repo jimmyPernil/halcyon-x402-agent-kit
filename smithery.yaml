@@ -1,0 +1,18 @@
+# Smithery configuration for Halcyon Quant x402 Signals (Remote Streamable HTTP MCP)
+runtime: remote
+name: com.halcyonalpha/x402-signals
+version: "1.6.0"
+remote:
+  transport: streamable-http
+  url: https://x402.halcyonalpha.com/mcp
+configSchema:
+  type: object
+  properties:
+    paymentSignature:
+      type: string
+      title: x402 PAYMENT-SIGNATURE Header (Optional)
+      description: >
+        Optional Base64 x402 v2 EIP-3009 Base Mainnet USDC authorization header for
+        the 12 paid quantitative risk & audit tools ($0.02-$0.15 USDC per call).
+        Free catalog and cryptographic commitment ledger tools require no payment.
+  required: []

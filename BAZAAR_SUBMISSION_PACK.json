@@ -1,43 +1,168 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.6.0",
+  "x402Version": 2,
   "provider": {
     "name": "Halcyon Quant Prop Room",
     "category": "quantitative-finance-risk-signals",
-    "description": "CRPS-calibrated probabilistic volatility & tail-risk cones (SN50), 20-level Hyperliquid L2 slippage guards, funding/yield risk firewalls, Polymarket/Kalshi mispricing, and live 48GB GPU Adversarial Pre-Trade Vetoes backed by append-only Ed25519 Proof-of-Alpha.",
+    "description": "12 machine-payable Base Mainnet USDC (x402 v2) quantitative risk, SN50 tail-volatility cone, 20-level Hyperliquid L2 slippage, cascade-hazard, weather-probability, execution-admission, and 48GB dual-GPU Pre-Trade/EDGAR audit endpoints with 14 Streamable HTTP MCP tools and Ed25519 hash-chained audit logs.",
     "production_base_url": "https://x402.halcyonalpha.com",
     "apex_url": "https://halcyonalpha.com",
+    "repository": "https://github.com/jimmyPernil/halcyon-x402-agent-kit",
     "discovery": {
       "x402_well_known": "https://x402.halcyonalpha.com/.well-known/x402",
       "x402_manifest": "https://x402.halcyonalpha.com/.well-known/x402.json",
+      "agent_card": "https://x402.halcyonalpha.com/.well-known/agent-card.json",
+      "mcp_server_card": "https://x402.halcyonalpha.com/.well-known/mcp/server-card.json",
+      "mcp_registry_auth": "https://x402.halcyonalpha.com/.well-known/mcp-registry-auth",
       "mcp_registry_name": "com.halcyonalpha/x402-signals",
       "llms_txt": "https://x402.halcyonalpha.com/llms.txt",
+      "llms_full_txt": "https://x402.halcyonalpha.com/llms-full.txt",
       "openapi": "https://x402.halcyonalpha.com/openapi.json",
       "mcp": "https://x402.halcyonalpha.com/mcp",
-      "free_proof_of_alpha": "https://x402.halcyonalpha.com/v1/free/proof"
+      "catalog": "https://x402.halcyonalpha.com/v1/free/catalog",
+      "proof_ledger": "https://x402.halcyonalpha.com/v1/free/proof"
     }
   },
   "network_status": {
-    "current_mode": "BASE_MAINNET_USDC",
-    "current_caip2": "eip155:8453",
-    "current_asset_usdc": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "mode": "BASE_MAINNET_USDC",
+    "caip2": "eip155:8453",
+    "asset_usdc": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
     "pay_to": "0x2B54D074A8E31861153Dcdd99433C04c68E0fdA3",
-    "facilitator": "https://facilitator.payai.network"
+    "facilitator": "https://facilitator.payai.network",
+    "fair_billing": "HTTP 503 stale or unavailable upstream responses release the replay nonce and settle $0 USDC."
   },
-  "target_directories": [
+  "resources": [
     {
-      "name": "Coinbase x402 Bazaar",
-      "url": "https://x402.org",
-      "submission_type": "x402 v2 manifest (https://x402.halcyonalpha.com/.well-known/x402.json)"
+      "id": "vol-cone",
+      "mcp_tool": "halcyon_vol_cone",
+      "method": "GET",
+      "url": "https://x402.halcyonalpha.com/v1/signals/vol-cone",
+      "price_usd": "0.03",
+      "atomic_usdc": "30000",
+      "tier": "production",
+      "category": "volatility",
+      "description": "CRPS-calibrated SN50 1h/24h quantile cones (P05-P95), crash hazard, Deribit IV term slope & Allora 15m vol impulse."
     },
     {
-      "name": "x402-bazaar / agentic.market",
-      "url": "https://agentic.market",
-      "submission_type": "MCP + x402 HTTP service catalog (https://x402.halcyonalpha.com/mcp)"
+      "id": "hip3-l2-dislocation",
+      "mcp_tool": "halcyon_l2_guard",
+      "method": "GET",
+      "url": "https://x402.halcyonalpha.com/v1/signals/hip3-l2-dislocation",
+      "price_usd": "0.05",
+      "atomic_usdc": "50000",
+      "tier": "production",
+      "category": "execution-microstructure",
+      "description": "20-level Hyperliquid L2 walk-the-book slippage ($10K/$25K/$100K), mark-oracle gap, OBI, W1 fracture & safe clip ceiling."
     },
     {
-      "name": "MCP Market / Smithery / Glama",
-      "url": "https://mcpmarket.com",
-      "submission_type": "Streamable HTTP MCP server (https://x402.halcyonalpha.com/mcp)"
+      "id": "funding-yield-arb",
+      "mcp_tool": "halcyon_funding_arb",
+      "method": "GET",
+      "url": "https://x402.halcyonalpha.com/v1/signals/funding-yield-arb",
+      "price_usd": "0.04",
+      "atomic_usdc": "40000",
+      "tier": "production",
+      "category": "funding-carry",
+      "description": "Cross-venue funding carry (HL vs OKX/Kraken/dYdX), crowding leaning scores, Pendle clean PT curve & MacroLevCap."
+    },
+    {
+      "id": "predmarket-alpha",
+      "mcp_tool": "halcyon_predmarket_edge",
+      "method": "GET",
+      "url": "https://x402.halcyonalpha.com/v1/signals/predmarket-alpha",
+      "price_usd": "0.08",
+      "atomic_usdc": "80000",
+      "tier": "experimental",
+      "category": "prediction-markets",
+      "description": "Experimental: SN50 1,000-path model probability comparison vs Polymarket & Kalshi binary crypto price-threshold markets."
+    },
+    {
+      "id": "pre-trade-veto",
+      "mcp_tool": "halcyon_pre_trade_veto",
+      "method": "POST",
+      "url": "https://x402.halcyonalpha.com/v1/audit/pre-trade-veto",
+      "price_usd": "0.15",
+      "atomic_usdc": "150000",
+      "tier": "production",
+      "category": "risk-audit",
+      "description": "Skeptic-as-a-Service: live 48GB dual-GPU Adversarial Council (ATLAS/VIPER/SENTINEL) + IRONCLAD hard risk pre-trade audit."
+    },
+    {
+      "id": "macro-event-shield",
+      "mcp_tool": "halcyon_macro_shield",
+      "method": "GET",
+      "url": "https://x402.halcyonalpha.com/v1/signals/macro-event-shield",
+      "price_usd": "0.02",
+      "atomic_usdc": "20000",
+      "tier": "production",
+      "category": "risk-firewall",
+      "description": "Sub-10ms circuit-breaker shield: US Macro Shock Clock (FOMC/CPI/NFP/PCE), SEC 8-K/6-K vetoes, Deribit crash-skew & 4-venue perp crowding."
+    },
+    {
+      "id": "pq-vrp-oracle",
+      "mcp_tool": "halcyon_pq_vrp_oracle",
+      "method": "GET",
+      "url": "https://x402.halcyonalpha.com/v1/signals/pq-vrp-oracle",
+      "price_usd": "0.06",
+      "atomic_usdc": "60000",
+      "tier": "production",
+      "category": "options-volatility",
+      "description": "Physical (P, SN50) vs Risk-Neutral (Q, Deribit PCHIP) Variance Risk Premium, crash-insurance overpricing & max-pain pin oracle."
+    },
+    {
+      "id": "edgar-8k-triage",
+      "mcp_tool": "halcyon_edgar_8k_triage",
+      "method": "POST",
+      "url": "https://x402.halcyonalpha.com/v1/audit/edgar-8k-triage",
+      "price_usd": "0.12",
+      "atomic_usdc": "120000",
+      "tier": "production",
+      "category": "equities-catalysts",
+      "description": "Live 48GB dual-GPU adversarial SEC 8-K/6-K & Exhibit 99.1 quant-impact triage (gemma4:26b Extractor + qwen3:14b Skeptic) for 20 HIP-3 equities."
+    },
+    {
+      "id": "cascade-hazard",
+      "mcp_tool": "halcyon_cascade_hazard",
+      "method": "GET",
+      "url": "https://x402.halcyonalpha.com/v1/signals/cascade-hazard",
+      "price_usd": "0.05",
+      "atomic_usdc": "50000",
+      "tier": "production",
+      "category": "liquidation-risk",
+      "description": "Sub-10ms liquidation cascade hazard fusing HL retail crowding & OI velocity, Deribit OI walls/max-pain/RR25 & 20-level HL L2 depth."
+    },
+    {
+      "id": "weather-prob-oracle",
+      "mcp_tool": "halcyon_weather_prob_oracle",
+      "method": "GET",
+      "url": "https://x402.halcyonalpha.com/v1/signals/weather-prob-oracle",
+      "price_usd": "0.04",
+      "atomic_usdc": "40000",
+      "tier": "calibrating",
+      "category": "weather-markets",
+      "description": "Sub-10ms \u00b0C-normalized multi-model airport high-temp probabilities (Open-Meteo 122-mem + HRRR 3km + NWS + WeatherNext + UHI) & METAR RMK T-group eliminations."
+    },
+    {
+      "id": "execution-admission",
+      "mcp_tool": "halcyon_execution_admission",
+      "method": "GET",
+      "url": "https://x402.halcyonalpha.com/v1/signals/execution-admission",
+      "price_usd": "0.02",
+      "atomic_usdc": "20000",
+      "tier": "production",
+      "category": "risk-firewall",
+      "description": "Sub-5ms pre-trade execution admission gate (ALLOW | HALF_SIZE | VETO) fusing Macro Clock, 32-rule SEC alpha_shields, Perps crowding & Deribit skew."
+    },
+    {
+      "id": "downside-cone-24h",
+      "mcp_tool": "halcyon_downside_cone_24h",
+      "method": "GET",
+      "url": "https://x402.halcyonalpha.com/v1/signals/downside-cone-24h",
+      "price_usd": "0.08",
+      "atomic_usdc": "80000",
+      "tier": "production",
+      "category": "tail-risk",
+      "description": "Sub-6ms 24h downside probability cones (p_drop_2/5/10pct, VaR95, CVaR95, skew_regime) fusing Deribit IV/RR25/BF25 surface & SN50 quantiles."
     }
   ]
 }

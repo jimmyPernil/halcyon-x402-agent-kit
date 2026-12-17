@@ -1,0 +1,32 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "name": "Halcyon Quant x402 Signals",
+  "registryName": "com.halcyonalpha/x402-signals",
+  "version": "1.6.0",
+  "description": "12 machine-payable Base Mainnet USDC (x402 v2) quantitative risk, SN50 tail-volatility cone, 20-level Hyperliquid L2 slippage, cascade-hazard, weather-probability, execution-admission, and 48GB dual-GPU Pre-Trade/EDGAR audit endpoints with 14 Streamable HTTP MCP tools and Ed25519 hash-chained audit logs.",
+  "maintainers": [
+    "jimmyPernil"
+  ],
+  "repository": "https://github.com/jimmyPernil/halcyon-x402-agent-kit",
+  "homepage": "https://halcyonalpha.com",
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://x402.halcyonalpha.com/mcp"
+  },
+  "categories": [
+    "finance",
+    "data",
+    "risk-management",
+    "crypto",
+    "payments"
+  ],
+  "tags": [
+    "x402",
+    "base-usdc",
+    "hyperliquid",
+    "deribit",
+    "quantitative-risk",
+    "mcp"
+  ],
+  "toolsCount": 14
+}

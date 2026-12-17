@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.halcyonalpha/x402-signals",
   "title": "Halcyon Quant x402 Signals",
-  "description": "Pay-per-call quant vol cones, Hyperliquid L2 guards, Polymarket edge & GPU trade vetoes via x402.",
+  "description": "12 Base USDC (x402 v2) quant risk, SN50 vol-cone, L2 guard & dual-GPU audit tools via HTTP MCP.",
   "websiteUrl": "https://halcyonalpha.com",
   "repository": {
     "url": "https://github.com/jimmyPernil/halcyon-x402-agent-kit",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.6.0",
   "remotes": [
     {
       "type": "streamable-http",
@@ -16,7 +16,7 @@
       "headers": [
         {
           "name": "PAYMENT-SIGNATURE",
-          "description": "Optional x402 v2 Base64 EIP-3009 Base Mainnet USDC authorization for paid signal tools (free discovery and Proof-of-Alpha tools require no header).",
+          "description": "Optional x402 v2 Base64 EIP-3009 Base Mainnet USDC authorization for the 12 paid signal/audit tools (the 2 free discovery & proof tools require no header).",
           "isRequired": false,
           "isSecret": false
         }
